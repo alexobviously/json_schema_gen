@@ -1,0 +1,15 @@
+builders:
+  banana_gen:
+    target: ":banana_gen"
+    import: "package:json_schema_gen/builder.dart"
+    builder_factories: ["bananaBuilder"]
+    build_extensions: {".dart": [".banana.txt"]}
+    auto_apply: dependents
+    build_to: source
+  json_schema_gen:
+    target: ":json_schema_gen"
+    import: "package:json_schema_gen/builder.dart"
+    builder_factories: ["jsonSchemaBuilder"]
+    build_extensions: {".dart": [".schema.json"]}
+    auto_apply: dependents
+    build_to: source

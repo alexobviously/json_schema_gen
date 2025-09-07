@@ -1,0 +1,9 @@
+// dart format width=80
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+// **************************************************************************
+// BananaGenerator
+// **************************************************************************
+
+// Banana [Foo]
+// Annotations: [@Banana Banana(), @JsonSerializable JsonSerializable({bool? nullable, bool? anyMap, bool? checked, String? constructor, bool? createFieldMap, bool? createJsonKeys, bool? createFactory, bool? createToJson, bool? disallowUnrecognizedKeys, bool? explicitToJson, FieldRename? fieldRename, bool? ignoreUnannotated, bool? includeIfNull, List<JsonConverter<dynamic, dynamic>>? converters, bool? genericArgumentFactories, bool? createPerFieldToJson})]
