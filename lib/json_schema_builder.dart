@@ -69,19 +69,45 @@ class JsonSchemaBuilder implements Builder {
 
     final outputId = input.changeExtension('.schema.json');
 
+    // TODO: datetime validation
+    // TODO: set - array with "uniqueItems": true
+
     final data = {
       r'$schema': 'https://json-schema.org/draft/2020-12/schema',
       r'$id': '${baseE.name3!.snake}.schema.json',
       'type': 'object',
       'properties': {
-        for (final field in fieldSet)
-          field.name3!.snake: {
-            'type': schemaTypeFor(field.type),
-          },
+        for (final field in fieldSet) field.name3!.snake: schemaForField(field),
         'required': requiredProperties,
       },
     };
 
     await buildStep.writeAsString(outputId, niceJson(data, indent: '  '));
   }
+}
+
+Map<String, dynamic> schemaForField(FieldElement2 field) {
+  final listType = elementTypeOfListLike(field.type);
+  final mapTypes = keyValueTypesOfMap(field.type);
+
+  final valueType = mapTypes?.value == null
+      ? null
+      : schemaTypeFor(mapTypes!.value);
+
+  return {
+    'type': switch (field.type.isNullableType) {
+      true => [schemaTypeFor(field.type), 'null'],
+      false => schemaTypeFor(field.type),
+    },
+    '_field': field.toString(),
+    if (listType != null)
+      'items': {
+        'type': schemaTypeFor(listType),
+        if (field.type.isDartCoreSet) 'uniqueItems': true,
+      },
+    if (valueType != null)
+      'additionalProperties': {
+        'type': valueType,
+      },
+  };
 }

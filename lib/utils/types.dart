@@ -15,7 +15,7 @@ String? schemaTypeFor(DartType type) {
     return 'boolean';
   }
 
-  if (type.isDartCoreList) {
+  if (type.isDartCoreList || type.isDartCoreSet || type.isDartCoreIterable) {
     return 'array';
   }
 
@@ -23,5 +23,27 @@ String? schemaTypeFor(DartType type) {
     return 'object';
   }
 
+  return switch (type.toString()) {
+    'DateTime' => 'string',
+    _ => null,
+  };
+}
+
+DartType? elementTypeOfListLike(DartType type) {
+  if (type is! InterfaceType) return null;
+
+  // Handle List<T>, Set<T>, Iterable<T>
+  final isListLike =
+      type.isDartCoreList || type.isDartCoreSet || type.isDartCoreIterable;
+
+  if (isListLike && type.typeArguments.isNotEmpty) {
+    return type.typeArguments.first; // e.g. String for List<String>
+  }
   return null;
+}
+
+({DartType key, DartType value})? keyValueTypesOfMap(DartType type) {
+  if (type is! InterfaceType) return null;
+  if (!type.isDartCoreMap || type.typeArguments.length != 2) return null;
+  return (key: type.typeArguments[0], value: type.typeArguments[1]);
 }

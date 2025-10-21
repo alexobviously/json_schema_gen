@@ -3,9 +3,43 @@
   "$id": "bar.schema.json",
   "type": "object",
   "properties": {
-    "name": {"type": "string"},
-    "age": {"type": "integer"},
-    "tags": {"type": "array"},
-    "required": ["name", "age"]
+    "name": {
+      "type": "string",
+      "_field": "String name"
+    },
+    "age": {
+      "type": "integer",
+      "_field": "int age"
+    },
+    "tags": {
+      "type": "array",
+      "_field": "List<String> tags",
+      "items": {"type": "string"}
+    },
+    "created_at": {
+      "type": "string",
+      "_field": "DateTime createdAt"
+    },
+    "strength": {
+      "type": ["integer", "null"],
+      "_field": "int? strength"
+    },
+    "skills": {
+      "type": ["array", "null"],
+      "_field": "Set<String>? skills",
+      "items": {"type": "string", "uniqueItems": true}
+    },
+    "metadata": {
+      "type": "object",
+      "_field": "Map<String, String> metadata",
+      "additionalProperties": {"type": "string"}
+    },
+    "required": [
+      "name",
+      "age",
+      "createdAt",
+      "strength",
+      "metadata"
+    ]
   }
 }
