@@ -94,12 +94,20 @@ Map<String, dynamic> schemaForField(FieldElement2 field) {
       ? null
       : schemaTypeFor(mapTypes!.value);
 
+  final docComment = field.documentationComment
+      ?.replaceAll('///', '')
+      .split('\n')
+      .map((e) => e.trim())
+      .join(' ');
+
   return {
     'type': switch (field.type.isNullableType) {
       true => [schemaTypeFor(field.type), 'null'],
       false => schemaTypeFor(field.type),
     },
-    '_field': field.toString(),
+    if (field.type.toString() == 'DateTime') 'format': 'date-time',
+    'x-dart-type': field.type.toString(),
+    if (docComment != null) 'description': docComment,
     if (listType != null)
       'items': {
         'type': schemaTypeFor(listType),

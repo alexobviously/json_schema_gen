@@ -5,33 +5,36 @@
   "properties": {
     "name": {
       "type": "string",
-      "_field": "String name"
+      "x-dart-type": "String",
+      "description": "Lorem ipsum dolor sit amet and so on."
     },
     "age": {
       "type": "integer",
-      "_field": "int age"
+      "x-dart-type": "int"
     },
     "tags": {
       "type": "array",
-      "_field": "List<String> tags",
+      "x-dart-type": "List<String>",
       "items": {"type": "string"}
     },
     "created_at": {
       "type": "string",
-      "_field": "DateTime createdAt"
+      "format": "date-time",
+      "x-dart-type": "DateTime",
+      "description": "When the thing was created. Another line for a multi line doc comment."
     },
     "strength": {
       "type": ["integer", "null"],
-      "_field": "int? strength"
+      "x-dart-type": "int?"
     },
     "skills": {
       "type": ["array", "null"],
-      "_field": "Set<String>? skills",
+      "x-dart-type": "Set<String>?",
       "items": {"type": "string", "uniqueItems": true}
     },
     "metadata": {
       "type": "object",
-      "_field": "Map<String, String> metadata",
+      "x-dart-type": "Map<String, String>",
       "additionalProperties": {"type": "string"}
     },
     "required": [
