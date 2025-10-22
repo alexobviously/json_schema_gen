@@ -3,10 +3,13 @@
   "$id": "bar.schema.json",
   "type": "object",
   "properties": {
+    "parent_field": {
+      "type": "string",
+      "x-dart-type": "String"
+    },
     "name": {
       "type": "string",
-      "x-dart-type": "String",
-      "description": "Lorem ipsum dolor sit amet and so on."
+      "x-dart-type": "String"
     },
     "age": {
       "type": "integer",
@@ -20,8 +23,7 @@
     "created_at": {
       "type": "string",
       "format": "date-time",
-      "x-dart-type": "DateTime",
-      "description": "When the thing was created. Another line for a multi line doc comment."
+      "x-dart-type": "DateTime"
     },
     "strength": {
       "type": ["integer", "null"],
@@ -38,6 +40,7 @@
       "additionalProperties": {"type": "string"}
     },
     "required": [
+      "parentField",
       "name",
       "age",
       "createdAt",

@@ -4,8 +4,6 @@ import 'package:analyzer/dart/element/element2.dart';
 import 'package:build/build.dart';
 import 'package:json_schema_gen/type_checkers.dart';
 import 'package:json_schema_gen/utils/types.dart';
-import 'package:json_serializable/src/field_helpers.dart';
-import 'package:json_serializable/src/json_key_utils.dart';
 import 'package:nice_json/nice_json.dart';
 import 'package:source_gen/source_gen.dart'
     show InvalidGenerationSourceError, LibraryReader;
@@ -46,10 +44,6 @@ class JsonSchemaBuilder implements Builder {
     }
     final element = annotatedElements.first.element as ClassElement2;
 
-    final fieldSet = createSortedFieldSet(element);
-    final baseE = fieldSet.first.baseElement.enclosingElement2;
-    print(baseE);
-
     final constructor = element.constructors2
         .where((e) => e.name3 == 'new')
         .first;
@@ -60,6 +54,8 @@ class JsonSchemaBuilder implements Builder {
         'name': param.name3,
         'type': param.type,
         'required': param.isRequired,
+        'name3': param.name3,
+        'doc': param.documentationComment,
       });
     }
     final requiredProperties = constructorParams
@@ -74,10 +70,11 @@ class JsonSchemaBuilder implements Builder {
 
     final data = {
       r'$schema': 'https://json-schema.org/draft/2020-12/schema',
-      r'$id': '${baseE.name3!.snake}.schema.json',
+      r'$id': '${element.name3!.snake}.schema.json',
       'type': 'object',
       'properties': {
-        for (final field in fieldSet) field.name3!.snake: schemaForField(field),
+        for (final field in constructorParams)
+          field.name3!.snake: schemaForField(field),
         'required': requiredProperties,
       },
     };
@@ -86,7 +83,7 @@ class JsonSchemaBuilder implements Builder {
   }
 }
 
-Map<String, dynamic> schemaForField(FieldElement2 field) {
+Map<String, dynamic> schemaForField(FormalParameterElement field) {
   final listType = elementTypeOfListLike(field.type);
   final mapTypes = keyValueTypesOfMap(field.type);
 

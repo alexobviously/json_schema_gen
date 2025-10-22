@@ -2,7 +2,7 @@ import 'package:json_schema_gen/annotation.dart';
 
 @Banana()
 @JsonSchema()
-class Bar {
+class Bar extends Parent {
   /// Lorem ipsum dolor sit amet and so on.
   final String name;
   final int age;
@@ -16,6 +16,7 @@ class Bar {
   final Map<String, String> metadata;
 
   const Bar({
+    required super.parentField,
     required this.name,
     required this.age,
     this.tags = const [],
@@ -26,6 +27,7 @@ class Bar {
   });
 
   factory Bar.fromJson(Map<String, dynamic> json) => Bar(
+    parentField: json['parentField'],
     name: json['name'],
     age: json['age'],
     tags: json['tags'],
@@ -34,4 +36,12 @@ class Bar {
     skills: json['skills'],
     metadata: json['metadata'],
   );
+}
+
+class Parent {
+  final String parentField;
+
+  const Parent({
+    required this.parentField,
+  });
 }
